@@ -1,4 +1,4 @@
-name: Publish H5
+name: Deploy Pages
 
 on:
   push:
@@ -15,26 +15,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-deploy:
+  deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Fetch live H5 page
-        run: |
-          set +e
-          curl -sSL --max-time 90 "https://4ms8yydhypmf0.doubao.link/app/app_17ma1yeeycp" -o live.html
-          SIZE=$(wc -c < live.html)
-          echo "fetched bytes: $SIZE"
-          if [ "$SIZE" -gt 100000 ]; then
-            cp live.html index.html
-            echo "using live copy as index.html"
-          else
-            echo "fetch too small, keep redirect shell"
-          fi
 
       - uses: actions/configure-pages@v5
         with:
